@@ -318,6 +318,7 @@ object PluginManager {
             RemoveBilling(),
             RestartButton(),
             ShowReplyMentionFix(),
+            Sunflower(),
             SupportWarn(),
             TokenLogin(),
             UploadSize(),
