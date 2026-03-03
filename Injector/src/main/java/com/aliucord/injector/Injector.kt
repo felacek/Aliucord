@@ -111,7 +111,18 @@ private class Injector(private val appCtx: Application) {
         }
 
         // Copy core bundle from external storage to internal cache to prevent deletion while running
-        if (useCustomCore) {
+        Logger.d("Trying bundled core...")
+        val stream = Logger::class.java.classLoader?.getResourceAsStream("Aliucord.zip")
+
+        if (stream != null) {
+            stream.use { input ->
+                internalCustomCoreFile.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+            }
+            Logger.d("Bundled core copied...")
+        } else if (useCustomCore) {
+            Logger.d("No bundled core, using external")
             externalCustomCoreFile.copyTo(internalCustomCoreFile, overwrite = true)
         }
         // Download new stable core
@@ -120,9 +131,8 @@ private class Injector(private val appCtx: Application) {
             return
         }
 
-        // Load the core
-        val loadTarget = if (useCustomCore) internalCustomCoreFile else internalCoreFile
-        Logger.d("Adding Aliucord core ${loadTarget.absolutePath} the classpath...")
+        val loadTarget = if (useCustomCore || stream != null) internalCustomCoreFile else internalCoreFile
+        Logger.d("Adding Aliucord core ${loadTarget.absolutePath} to the classpath...")
         addDexToClasspath(
             dexFile = loadTarget,
             classLoader = appCtx.classLoader,
