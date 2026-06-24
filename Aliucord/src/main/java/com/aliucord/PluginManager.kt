@@ -319,10 +319,10 @@ object PluginManager {
             RemoveBilling(),
             RestartButton(),
             ShowReplyMentionFix(),
-            VoiceChatFix(),
             SupportWarn(),
             TokenLogin(),
             UploadSize(),
+            VoiceChatFix(),
         )
 
         val safeMode = isSafeModeEnabled();
