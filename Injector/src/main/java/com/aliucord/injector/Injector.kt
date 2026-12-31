@@ -111,7 +111,7 @@ private class Injector(private val appCtx: Application) {
         }
 
         // Copy core bundle from external storage to internal cache to prevent deletion while running
-        if (customCore) {
+        if (useCustomCore) {
             externalCustomCoreFile.copyTo(internalCustomCoreFile, overwrite = true)
         }
         // Download new stable core
@@ -120,7 +120,7 @@ private class Injector(private val appCtx: Application) {
             return
         }
 
-        val loadTarget = if (useCustomCore || stream != null) internalCustomCoreFile else internalCoreFile
+        val loadTarget = if (useCustomCore) internalCustomCoreFile else internalCoreFile
         Logger.d("Adding Aliucord core ${loadTarget.absolutePath} to the classpath...")
         addDexToClasspath(
             dexFile = loadTarget,
